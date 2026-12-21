@@ -21,13 +21,13 @@ export default function ModalFallbackPreview({ domainLabel }) {
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="w-2 h-2 rounded-full bg-[#F8F7F3]/20" />
           <span className="w-2 h-2 rounded-full bg-[#F8F7F3]/20" />
-          <span className="w-2 h-2 rounded-full bg-[#6258E8]/70" />
+          <span className="w-2 h-2 rounded-full bg-[#C4E86B]/70" />
         </div>
       </div>
 
       {/* Subtle architectural schematic */}
       <div className="my-5 flex flex-col items-center text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#6258E8]/18 border border-[#6258E8]/40 flex items-center justify-center mb-3 text-[#C4E86B]">
+        <div className="w-12 h-12 rounded-2xl bg-[#C4E86B]/14 border border-[#C4E86B]/30 flex items-center justify-center mb-3 text-[#C4E86B]">
           <AlertCircle className="w-5 h-5" aria-hidden="true" />
         </div>
         <p className="font-display text-lg font-semibold text-[#F8F7F3] tracking-tight">

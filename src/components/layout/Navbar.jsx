@@ -64,7 +64,7 @@ export default function Navbar({ onOpenPalette }) {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "bg-[#F8F7F3]/92 backdrop-blur-md border-b border-[#101827]/10 py-3"
+          ? "bg-[#101827]/92 backdrop-blur-md border-b border-[#F8F7F3]/10 py-3 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.65)]"
           : "bg-transparent py-4 sm:py-5"
       }`}
     >
@@ -75,20 +75,10 @@ export default function Navbar({ onOpenPalette }) {
           onClick={(e) => handleLinkClick(e, "#top")}
           className="inline-flex items-center gap-3 group shrink-0"
         >
-          <span
-            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-display text-sm sm:text-[15px] font-bold tracking-tight transition-colors shadow-sm ${
-              scrolled
-                ? "bg-[#101827] text-[#C4E86B]"
-                : "bg-[#C4E86B] text-[#101827]"
-            }`}
-          >
+          <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-display text-sm sm:text-[15px] font-bold tracking-tight transition-colors shadow-sm bg-[#C4E86B] text-[#101827] group-hover:bg-[#B1D952]">
             NN
           </span>
-          <span
-            className={`font-sans text-[15px] sm:text-[17px] font-bold tracking-tight transition-colors ${
-              scrolled ? "text-[#101827]" : "text-[#F8F7F3]"
-            }`}
-          >
+          <span className="font-sans text-[15px] sm:text-[17px] font-bold tracking-tight text-[#F8F7F3]">
             {profileData.name}
           </span>
         </a>
@@ -98,7 +88,7 @@ export default function Navbar({ onOpenPalette }) {
           aria-label="Primary navigation"
           className={`hidden lg:flex items-center gap-1 p-1.5 rounded-full border backdrop-blur-md transition-colors ${
             scrolled
-              ? "bg-[#E8E2D2]/60 border-[#101827]/10"
+              ? "bg-[#182235]/80 border-[#F8F7F3]/14"
               : "bg-[#182235]/55 border-[#F8F7F3]/12"
           }`}
         >
@@ -110,13 +100,9 @@ export default function Navbar({ onOpenPalette }) {
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
                 className={`px-4 py-2 rounded-full text-[13.5px] font-medium transition-colors ${
-                  scrolled
-                    ? isActive
-                      ? "bg-[#101827] text-[#F8F7F3]"
-                      : "text-[#3D4452] hover:text-[#101827] hover:bg-[#101827]/6"
-                    : isActive
-                      ? "bg-[#C4E86B]/14 text-[#C4E86B] border border-[#C4E86B]/35"
-                      : "text-[#C7CCD6] hover:text-[#F8F7F3] hover:bg-[#F8F7F3]/8 border border-transparent"
+                  isActive
+                    ? "bg-[#C4E86B]/14 text-[#C4E86B] border border-[#C4E86B]/35"
+                    : "text-[#C7CCD6] hover:text-[#F8F7F3] hover:bg-[#F8F7F3]/8 border border-transparent"
                 }`}
               >
                 {link.label}
@@ -132,11 +118,7 @@ export default function Navbar({ onOpenPalette }) {
             onClick={onOpenPalette}
             aria-label="Open quick jump menu (Ctrl+K)"
             title="Quick Jump (Ctrl+K)"
-            className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full inline-flex items-center justify-center border backdrop-blur-md transition-colors cursor-pointer ${
-              scrolled
-                ? "bg-[#E8E2D2]/55 border-[#101827]/14 text-[#101827] hover:border-[#6258E8]"
-                : "bg-[#182235]/55 border-[#F8F7F3]/15 text-[#D4D8E0] hover:border-[#C4E86B]/60 hover:text-[#F8F7F3]"
-            }`}
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full inline-flex items-center justify-center border backdrop-blur-md transition-colors cursor-pointer bg-[#182235]/65 border-[#F8F7F3]/15 text-[#C7CCD6] hover:border-[#C4E86B]/55 hover:text-[#C4E86B]"
           >
             <Search className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -146,8 +128,8 @@ export default function Navbar({ onOpenPalette }) {
             onClick={(e) => handleLinkClick(e, "#contact")}
             className={`hidden sm:inline-flex items-center gap-2 h-11 px-5 rounded-full text-[14px] font-semibold border backdrop-blur-md transition-colors ${
               scrolled
-                ? "bg-[#101827] border-[#101827] text-[#F8F7F3] hover:bg-[#6258E8] hover:border-[#6258E8]"
-                : "bg-[#182235]/50 border-[#C4E86B]/55 text-[#C4E86B] hover:bg-[#C4E86B] hover:text-[#101827]"
+                ? "bg-[#C4E86B] border-[#C4E86B] text-[#101827] hover:bg-[#B1D952] hover:border-[#B1D952]"
+                : "bg-[#182235]/60 border-[#C4E86B]/55 text-[#C4E86B] hover:bg-[#C4E86B] hover:text-[#101827]"
             }`}
           >
             <span>Let&apos;s talk</span>
@@ -159,11 +141,7 @@ export default function Navbar({ onOpenPalette }) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
-            className={`lg:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-full inline-flex items-center justify-center border backdrop-blur-md transition-colors cursor-pointer ${
-              scrolled
-                ? "bg-[#E8E2D2]/55 border-[#101827]/14 text-[#101827]"
-                : "bg-[#182235]/55 border-[#F8F7F3]/15 text-[#F8F7F3]"
-            }`}
+            className="lg:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-full inline-flex items-center justify-center border backdrop-blur-md transition-colors cursor-pointer bg-[#182235]/65 border-[#F8F7F3]/15 text-[#F8F7F3] hover:border-[#C4E86B]/55"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -172,35 +150,25 @@ export default function Navbar({ onOpenPalette }) {
 
       {/* Mobile Drawer */}
       {menuOpen && (
-        <div
-          className={`lg:hidden mt-3 mx-5 sm:mx-8 p-4 rounded-2xl border backdrop-blur-xl shadow-2xl ${
-            scrolled
-              ? "bg-[#F8F7F3]/98 border-[#101827]/12"
-              : "bg-[#101827]/96 border-[#F8F7F3]/14"
-          }`}
-        >
+        <div className="lg:hidden mt-3 mx-5 sm:mx-8 p-4 rounded-2xl border backdrop-blur-xl shadow-2xl bg-[#101827]/96 border-[#F8F7F3]/14">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                  scrolled
-                    ? "text-[#101827] hover:bg-[#E8E2D2]"
-                    : "text-[#F8F7F3] hover:bg-[#F8F7F3]/10"
-                }`}
+                className="px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors text-[#F8F7F3] hover:bg-[#182235] hover:text-[#C4E86B]"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="mt-3 pt-3 border-t border-current/10 flex flex-col gap-2">
+          <div className="mt-3 pt-3 border-t border-[#F8F7F3]/10 flex flex-col gap-2">
             <a
               href="#contact"
               onClick={(e) => handleLinkClick(e, "#contact")}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full text-sm font-bold bg-[#C4E86B] text-[#101827]"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full text-sm font-bold bg-[#C4E86B] hover:bg-[#B1D952] text-[#101827] transition-colors"
             >
               <span>Let&apos;s talk</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

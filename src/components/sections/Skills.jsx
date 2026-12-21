@@ -34,7 +34,7 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills" className="bg-[#F8F7F3] py-20 sm:py-28">
+    <section id="skills" className="bg-[#101827] text-[#F8F7F3] py-20 sm:py-28 border-b border-[#F8F7F3]/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <SectionIntro
           index="03"
@@ -67,10 +67,10 @@ export default function Skills() {
                     setSelectedName(nextList[0].name);
                   }
                 }}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#101827] text-[#F8F7F3]"
-                    : "bg-[#E8E2D2]/65 text-[#3D4452] hover:bg-[#E8E2D2] hover:text-[#101827]"
+                    ? "bg-[#C4E86B] text-[#101827] border-[#C4E86B]"
+                    : "bg-[#182235] text-[#C7CCD6] border-[#F8F7F3]/12 hover:border-[#C4E86B]/55 hover:text-[#F8F7F3]"
                 }`}
               >
                 {cat}
@@ -81,8 +81,8 @@ export default function Skills() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Interactive Stack Index (7 cols) */}
-          <Reveal className="lg:col-span-7 border-t border-[#101827]/15">
-            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 border-b border-[#101827]/15">
+          <Reveal className="lg:col-span-7 border-t border-[#F8F7F3]/12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 border-b border-[#F8F7F3]/12">
               {visibleSkills.map((skill) => {
                 const isSelected = activeSkill.name === skill.name;
                 return (
@@ -90,19 +90,17 @@ export default function Skills() {
                     key={skill.name}
                     type="button"
                     onClick={() => setSelectedName(skill.name)}
-                    className={`group flex items-center justify-between gap-3 px-4 py-4 text-left border-b border-[#101827]/12 transition-colors cursor-pointer ${
+                    className={`group flex items-center justify-between gap-3 px-4 py-4 text-left border-b border-[#F8F7F3]/10 transition-colors cursor-pointer ${
                       isSelected
-                        ? "bg-[#101827] text-[#F8F7F3]"
-                        : "hover:bg-[#E8E2D2]/55 text-[#101827]"
+                        ? "bg-[#182235] text-[#F8F7F3]"
+                        : "hover:bg-[#182235]/55 text-[#F8F7F3]"
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="font-display text-base font-bold truncate">{skill.name}</p>
-                      <p
-                        className={`text-xs mt-0.5 truncate ${
-                          isSelected ? "text-[#B6BCC8]" : "text-[#5C6270]"
-                        }`}
-                      >
+                      <p className={`font-display text-base font-bold truncate ${isSelected ? "text-[#C4E86B]" : "text-[#F8F7F3]"}`}>
+                        {skill.name}
+                      </p>
+                      <p className="text-xs mt-0.5 truncate text-[#8791A3]">
                         {skill.level}
                       </p>
                     </div>
@@ -110,7 +108,7 @@ export default function Skills() {
                       className={`text-[11px] font-mono px-2.5 py-1 rounded-full shrink-0 ${
                         isSelected
                           ? "bg-[#C4E86B] text-[#101827] font-bold"
-                          : "bg-[#E8E2D2] text-[#101827]"
+                          : "bg-[#182235] text-[#C7CCD6] border border-[#F8F7F3]/12"
                       }`}
                     >
                       {skill.projectIds.length > 0
@@ -132,23 +130,23 @@ export default function Skills() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
                 transition={{ duration: 0.22 }}
-                className="rounded-2xl bg-[#FFFFFF] border border-[#101827]/12 p-6 sm:p-7 space-y-5"
+                className="rounded-2xl bg-[#182235] border border-[#F8F7F3]/12 p-6 sm:p-7 space-y-5"
               >
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6258E8]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C4E86B]">
                     {activeSkill.category} · {activeSkill.level}
                   </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#101827] mt-1">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F8F7F3] mt-1">
                     {activeSkill.name}
                   </h3>
                 </div>
 
-                <p className="text-sm sm:text-[15px] text-[#3D4452] leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-[#C7CCD6] leading-relaxed">
                   {activeSkill.summary}
                 </p>
 
-                <div className="pt-4 border-t border-[#101827]/10">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5C6270] mb-3">
+                <div className="pt-4 border-t border-[#F8F7F3]/10">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8791A3] mb-3">
                     {linkedProjects.length > 0
                       ? `Referenced in ${linkedProjects.length} ${linkedProjects.length === 1 ? "project" : "projects"}`
                       : "Core Engineering Foundation"}
@@ -161,23 +159,23 @@ export default function Skills() {
                           <button
                             type="button"
                             onClick={() => jumpToProject(project.id)}
-                            className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#F8F7F3] hover:bg-[#E8E2D2]/75 border border-[#101827]/10 text-left transition-colors cursor-pointer"
+                            className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#0D1524] hover:bg-[#101827] border border-[#F8F7F3]/10 hover:border-[#C4E86B]/45 text-left transition-colors cursor-pointer"
                           >
                             <div className="min-w-0">
-                              <p className="text-sm font-bold text-[#101827] truncate">
+                              <p className="text-sm font-bold text-[#F8F7F3] truncate">
                                 {project.title}
                               </p>
-                              <p className="text-xs text-[#5C6270] truncate">
+                              <p className="text-xs text-[#8791A3] truncate">
                                 {project.category}
                               </p>
                             </div>
-                            <ArrowUpRight className="w-4 h-4 text-[#6258E8] shrink-0" aria-hidden="true" />
+                            <ArrowUpRight className="w-4 h-4 text-[#C4E86B] shrink-0" aria-hidden="true" />
                           </button>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <div className="p-4 rounded-xl bg-[#E8E2D2]/55 text-xs text-[#3D4452] leading-relaxed">
+                    <div className="p-4 rounded-xl bg-[#0D1524] border border-[#F8F7F3]/10 text-xs text-[#C7CCD6] leading-relaxed">
                       Core computer science foundation supporting structured problem solving, data modeling, object-oriented design, and maintainable architecture.
                     </div>
                   )}

@@ -126,7 +126,7 @@ export default function CommandPalette({ isOpen, onClose }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#101827]/70 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#0D1524]/80 backdrop-blur-sm"
           />
 
           <motion.div
@@ -134,10 +134,10 @@ export default function CommandPalette({ isOpen, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -12 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-xl rounded-2xl bg-[#F8F7F3] border border-[#101827]/15 shadow-2xl overflow-hidden"
+            className="relative z-10 w-full max-w-xl rounded-2xl bg-[#101827] border border-[#F8F7F3]/14 shadow-2xl overflow-hidden text-[#F8F7F3]"
           >
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#101827]/10">
-              <Search className="w-4 h-4 text-[#6258E8] shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#F8F7F3]/10">
+              <Search className="w-4 h-4 text-[#C4E86B] shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
@@ -145,13 +145,13 @@ export default function CommandPalette({ isOpen, onClose }) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to a section or open a project link..."
                 aria-label="Search sections and projects"
-                className="w-full bg-transparent text-sm text-[#101827] placeholder-[#777B86] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#F8F7F3] placeholder-[#8791A3] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close quick menu"
-                className="p-1.5 rounded-lg text-[#5C6270] hover:text-[#101827] hover:bg-[#E8E2D2] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#A8B0BE] hover:text-[#F8F7F3] hover:bg-[#182235] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -159,7 +159,7 @@ export default function CommandPalette({ isOpen, onClose }) {
 
             <div className="max-h-[340px] overflow-y-auto p-2 space-y-0.5">
               {filtered.length === 0 ? (
-                <div className="py-10 text-center text-sm text-[#5C6270]">
+                <div className="py-10 text-center text-sm text-[#8791A3]">
                   No matches for &ldquo;{query}&rdquo;.
                 </div>
               ) : (
@@ -172,10 +172,10 @@ export default function CommandPalette({ isOpen, onClose }) {
                       type="button"
                       onMouseEnter={() => setActiveIndex(idx)}
                       onClick={() => executeItem(item)}
-                      className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer border ${
                         isActive
-                          ? "bg-[#101827] text-[#F8F7F3]"
-                          : "text-[#101827] hover:bg-[#E8E2D2]/60"
+                          ? "bg-[#182235] text-[#F8F7F3] border-[#C4E86B]/35"
+                          : "text-[#C7CCD6] hover:bg-[#182235]/60 border-transparent"
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -183,16 +183,16 @@ export default function CommandPalette({ isOpen, onClose }) {
                           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                             isActive
                               ? "bg-[#C4E86B] text-[#101827]"
-                              : "bg-[#E8E2D2] text-[#101827]"
+                              : "bg-[#182235] text-[#F8F7F3] border border-[#F8F7F3]/10"
                           }`}
                         >
                           <Icon className="w-4 h-4" aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold truncate">{item.label}</p>
+                          <p className="text-sm font-semibold truncate text-[#F8F7F3]">{item.label}</p>
                           <p
                             className={`text-xs truncate ${
-                              isActive ? "text-[#B6BCC8]" : "text-[#5C6270]"
+                              isActive ? "text-[#C7CCD6]" : "text-[#8791A3]"
                             }`}
                           >
                             {item.sublabel}
@@ -202,8 +202,8 @@ export default function CommandPalette({ isOpen, onClose }) {
                       <span
                         className={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${
                           isActive
-                            ? "bg-[#F8F7F3]/12 text-[#C4E86B]"
-                            : "bg-[#E8E2D2]/80 text-[#4B5262]"
+                            ? "bg-[#C4E86B]/15 text-[#C4E86B] border border-[#C4E86B]/30"
+                            : "bg-[#F8F7F3]/8 text-[#A8B0BE]"
                         }`}
                       >
                         {item.category}
@@ -214,16 +214,16 @@ export default function CommandPalette({ isOpen, onClose }) {
               )}
             </div>
 
-            <div className="px-4 py-2.5 bg-[#E8E2D2]/65 border-t border-[#101827]/10 flex items-center justify-between text-[11px] text-[#4B5262]">
+            <div className="px-4 py-2.5 bg-[#0D1524] border-t border-[#F8F7F3]/10 flex items-center justify-between text-[11px] text-[#8791A3]">
               <div className="flex items-center gap-4">
                 <span className="inline-flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 rounded bg-[#F8F7F3] border border-[#101827]/15 font-mono text-[10px]">
+                  <kbd className="px-1.5 py-0.5 rounded bg-[#182235] border border-[#F8F7F3]/14 text-[#C7CCD6] font-mono text-[10px]">
                     ↑↓
                   </kbd>
                   Move
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <CornerDownLeft className="w-3 h-3" aria-hidden="true" />
+                  <CornerDownLeft className="w-3 h-3 text-[#C4E86B]" aria-hidden="true" />
                   Open
                 </span>
               </div>

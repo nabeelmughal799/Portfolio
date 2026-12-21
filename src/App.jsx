@@ -35,7 +35,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F8F7F3] text-[#101827] font-sans">
+      <div className="min-h-screen flex flex-col bg-[#101827] text-[#F8F7F3] font-sans">
         {showOpening && <OpeningReveal onComplete={handleOpeningComplete} />}
 
         <a
