@@ -1,90 +1,107 @@
+export const skillCategories = [
+  "All",
+  "Frontend",
+  "Backend & Data",
+  "Languages & Tools"
+];
+
 export const skillsData = [
+  {
+    name: "HTML",
+    category: "Frontend",
+    level: "Core Foundation",
+    summary: "Semantic document structure, accessible markup, forms, and responsive page foundations.",
+    projectIds: ["nawaz-sons", "bhaitak", "keithston-bakery", "qr-vehicle-alert", "skye"]
+  },
+  {
+    name: "CSS",
+    category: "Frontend",
+    level: "Core Foundation",
+    summary: "Flexbox, CSS Grid, responsive breakpoints, typography systems, and subtle transitions.",
+    projectIds: ["nawaz-sons", "bhaitak", "keithston-bakery", "qr-vehicle-alert", "skye"]
+  },
+  {
+    name: "JavaScript",
+    category: "Languages & Tools",
+    level: "Certiport Certified",
+    summary: "ES6+ syntax, DOM interaction, async flows, and client-side state logic. Credly verified via Certiport (Pearson VUE).",
+    projectIds: ["nawaz-sons", "bhaitak", "keithston-bakery", "qr-vehicle-alert", "skye"]
+  },
   {
     name: "React",
     category: "Frontend",
-    level: "Advanced",
-    docsUrl: "https://react.dev",
-    description: "Component lifecycle, state hooks, responsive UI composition, and virtual DOM performance.",
-    projectIds: ["qr-vehicle-alert", "nawaz-sons-industrials", "baithak-restaurant", "keithston-bakery"]
+    level: "Primary UI Library",
+    summary: "Reusable component design, hooks, conditional UI flows, and SPA architecture with Vite.",
+    projectIds: ["nawaz-sons", "bhaitak", "keithston-bakery", "qr-vehicle-alert", "skye"]
   },
   {
-    name: "JavaScript (ES6+)",
-    category: "Core Language",
-    level: "Pearson VUE Certified",
-    docsUrl: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    description: "Asynchronous programming, closures, event-driven architecture, and modern ES6+ APIs. Credly verified via Certiport.",
-    projectIds: ["qr-vehicle-alert", "nawaz-sons-industrials", "baithak-restaurant", "keithston-bakery"]
-  },
-  {
-    name: "Node.js",
-    category: "Backend",
-    level: "Proficient",
-    docsUrl: "https://nodejs.org",
-    description: "Server runtime, asynchronous I/O event loops, stream processing, and server-side business logic.",
-    projectIds: ["qr-vehicle-alert", "nawaz-sons-industrials", "baithak-restaurant"]
-  },
-  {
-    name: "Express.js",
-    category: "Backend",
-    level: "Proficient",
-    docsUrl: "https://expressjs.com",
-    description: "RESTful API routing, middleware security layers, error handling pipelines, and request parsing.",
-    projectIds: ["qr-vehicle-alert", "nawaz-sons-industrials", "baithak-restaurant"]
-  },
-  {
-    name: "MongoDB",
-    category: "Database",
-    level: "Proficient",
-    docsUrl: "https://www.mongodb.com",
-    description: "NoSQL schema design, document querying, indexing, and Mongoose ODM integration.",
-    projectIds: ["qr-vehicle-alert", "nawaz-sons-industrials"]
-  },
-  {
-    name: "SQL",
-    category: "Database",
-    level: "Academic & Practical",
-    docsUrl: "https://en.wikipedia.org/wiki/SQL",
-    description: "Relational database schema modeling, relational integrity, queries, and normalization.",
-    projectIds: []
-  },
-  {
-    name: "Socket.io",
-    category: "Real-Time",
-    level: "Practical Implementation",
-    docsUrl: "https://socket.io",
-    description: "Bi-directional WebSocket streaming, room subscriptions, incident alerts, and low-latency broadcasting.",
-    projectIds: ["qr-vehicle-alert"]
+    name: "Next.js",
+    category: "Frontend",
+    level: "Applied in Production",
+    summary: "Multi-route storefront architecture and optimized deployment workflows verified on Nawaz & Sons.",
+    projectIds: ["nawaz-sons"]
   },
   {
     name: "Tailwind CSS",
-    category: "Styling",
-    level: "Proficient",
-    docsUrl: "https://tailwindcss.com",
-    description: "Utility-first design system architecture, custom theme tokenization, and responsive breakpoints.",
-    projectIds: ["qr-vehicle-alert", "baithak-restaurant"]
+    category: "Frontend",
+    level: "Primary Styling",
+    summary: "Consistent design tokens, utility-first responsive layouts, and maintainable component styling.",
+    projectIds: ["nawaz-sons", "bhaitak", "qr-vehicle-alert", "skye"]
   },
   {
     name: "Bootstrap",
-    category: "Styling",
-    level: "Proficient",
-    docsUrl: "https://getbootstrap.com",
-    description: "Grid systems, flexbox utilities, modal components, and accessible responsive layouts.",
-    projectIds: ["nawaz-sons-industrials", "keithston-bakery"]
+    category: "Frontend",
+    level: "Applied",
+    summary: "Responsive grids, navigation bars, and rapid layout prototyping.",
+    projectIds: ["keithston-bakery"]
   },
   {
-    name: "HTML5 & CSS3",
-    category: "Core Web",
-    level: "Expert Foundation",
-    docsUrl: "https://developer.mozilla.org/en-US/docs/Web/HTML",
-    description: "Semantic web architecture, accessibility (ARIA), modern Flexbox/Grid, and responsive media queries.",
-    projectIds: ["qr-vehicle-alert", "nawaz-sons-industrials", "baithak-restaurant", "keithston-bakery"]
+    name: "Node.js",
+    category: "Backend & Data",
+    level: "Applied",
+    summary: "Server-side JavaScript runtime for RESTful APIs and backend application logic.",
+    projectIds: ["bhaitak", "qr-vehicle-alert"]
   },
   {
-    name: "C++ / OOP & DSA",
-    category: "Computer Science",
-    level: "University Foundation",
-    docsUrl: "https://isocpp.org",
-    description: "Object-oriented programming, data structures (trees, graphs, heaps, hash tables), and computational algorithms.",
+    name: "Express.js",
+    category: "Backend & Data",
+    level: "Applied",
+    summary: "HTTP routing, middleware pipelines, request validation, and JSON API endpoints.",
+    projectIds: ["bhaitak", "qr-vehicle-alert"]
+  },
+  {
+    name: "MongoDB",
+    category: "Backend & Data",
+    level: "Applied",
+    summary: "Document modeling and NoSQL data persistence in MERN stack applications.",
+    projectIds: ["qr-vehicle-alert"]
+  },
+  {
+    name: "SQL",
+    category: "Backend & Data",
+    level: "Academic & Practical",
+    summary: "Relational schema modeling, normalization, and structured queries from university coursework.",
     projectIds: []
+  },
+  {
+    name: "Python & Streamlit",
+    category: "Languages & Tools",
+    level: "Applied",
+    summary: "Rapid interactive web apps for math utilities and browser-accessible prototypes.",
+    projectIds: ["scientific-calculator", "modal"]
+  },
+  {
+    name: "C++",
+    category: "Languages & Tools",
+    level: "University Foundation",
+    summary: "Object-oriented programming, data structures, and algorithmic problem solving at PU.",
+    projectIds: []
+  },
+  {
+    name: "Git & GitHub",
+    category: "Languages & Tools",
+    level: "Daily Workflow",
+    summary: "Branching, pull requests, history hygiene, and connecting repositories to Vercel deployments.",
+    projectIds: ["nawaz-sons", "bhaitak", "keithston-bakery", "qr-vehicle-alert", "skye"]
   }
 ];

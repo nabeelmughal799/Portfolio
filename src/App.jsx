@@ -1,95 +1,57 @@
-import React, { useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import TransformingNavbar from "./components/layout/TransformingNavbar";
-import SystemStatusBar from "./components/layout/SystemStatusBar";
-import IntroSplash from "./components/layout/IntroSplash";
-import CommandPalette from "./components/os/CommandPalette";
-import HeroSystemEntry from "./components/sections/01_HeroSystemEntry";
-import LiveDashboard from "./components/sections/02_LiveDashboard";
-import WhatIBuild from "./components/sections/03_WhatIBuild";
-import CaseFiles from "./components/sections/04_CaseFiles";
-import InteractiveTechStack from "./components/sections/05_InteractiveTechStack";
-import BehindTheSystem from "./components/sections/06_BehindTheSystem";
-import ContactTerminal from "./components/sections/07_ContactTerminal";
+import React, { useState, useEffect } from "react";
+import { MotionConfig } from "framer-motion";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import Hero from "./components/sections/Hero";
+import Projects from "./components/sections/Projects";
+import About from "./components/sections/About";
+import Skills from "./components/sections/Skills";
+import Approach from "./components/sections/Approach";
+import Contact from "./components/sections/Contact";
+import CommandPalette from "./components/ui/CommandPalette";
 
 export default function App() {
-  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [highlightedProjectId, setHighlightedProjectId] = useState(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
-  // Intro splash screen state (plays on every page load/reload; respects prefers-reduced-motion)
-  const [showSplash, setShowSplash] = useState(() => {
-    if (typeof window === "undefined") return false;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    return !prefersReduced;
-  });
-
-  const handleSplashComplete = () => {
-    setShowSplash(false);
-  };
-
-  const handleExploreClick = () => {
-    const el = document.querySelector("#projects");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleContactClick = () => {
-    const el = document.querySelector("#contact-terminal");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleHighlightProject = (projectId) => {
-    setHighlightedProjectId(projectId);
-    const el = document.querySelector(`#case-${projectId}`);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  };
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#0D1F23] text-[#AFB3B7] flex flex-col font-sans selection:bg-[#73C38A] selection:text-[#0D1F23] relative">
-      {/* One-Time Intro Splash Screen Overlay */}
-      <AnimatePresence>
-        {showSplash && <IntroSplash onComplete={handleSplashComplete} />}
-      </AnimatePresence>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#F8F7F3] text-[#101827] font-sans">
+        <a
+          href="#projects"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#C4E86B] focus:text-[#101827] focus:text-xs focus:font-bold"
+        >
+          Skip to projects
+        </a>
 
-      {/* Top OS Transforming Navbar */}
-      <TransformingNavbar onOpenCommandPalette={() => setIsCommandPaletteOpen(true)} />
+        <Navbar onOpenPalette={() => setPaletteOpen(true)} />
 
-      {/* Main Flow (Strict Roadmap Order) */}
-      <main className="flex-1">
-        {/* 01 — System Entry / Hero */}
-        <HeroSystemEntry 
-          onExploreClick={handleExploreClick} 
-          onContactClick={handleContactClick} 
+        <main className="flex-1">
+          <Hero />
+          <Projects />
+          <About />
+          <Skills />
+          <Approach />
+          <Contact />
+        </main>
+
+        <Footer />
+
+        <CommandPalette
+          isOpen={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
         />
-
-        {/* 02 — Live System Dashboard */}
-        <LiveDashboard />
-
-        {/* 03 — What I Build */}
-        <WhatIBuild onSelectProject={handleHighlightProject} />
-
-        {/* 04 — Case Files (Real Projects) */}
-        <CaseFiles selectedProjectId={highlightedProjectId} />
-
-        {/* 05 — Interactive Technology Stack */}
-        <InteractiveTechStack onHighlightProject={handleHighlightProject} />
-
-        {/* 06 — Behind The System (CV Profile) */}
-        <BehindTheSystem />
-
-        {/* 07 — Start A Project / Contact Terminal */}
-        <ContactTerminal />
-      </main>
-
-      {/* Bottom OS Telemetry & Live Clock */}
-      <SystemStatusBar />
-
-      {/* Global Command Palette (Cmd/Ctrl + K) */}
-      <CommandPalette 
-        isOpen={isCommandPaletteOpen} 
-        setIsOpen={setIsCommandPaletteOpen} 
-      />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

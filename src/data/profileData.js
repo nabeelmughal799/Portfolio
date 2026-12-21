@@ -1,55 +1,73 @@
 export const profileData = {
-  name: "Nabeel Mughal",
-  displayTag: "nabeel.dev",
-  title: "Full Stack Web Developer",
-  subTitle: "Computer Science Student & MERN Stack Engineer",
+  name: "Nabeel Nawaz",
+  shortBrand: "nabeel.dev",
+  role: "Web Developer & BSCS Student",
   location: "Lahore, Pakistan",
   email: "nabeelmughal295997@gmail.com",
   phone: "0323-0840018",
+  phoneHref: "tel:+923230840018",
   github: "https://github.com/nabeelmughal799",
+  githubHandle: "github.com/nabeelmughal799",
+  portfolioUrl: "https://portfolio-nabeelmughal799.vercel.app/",
   profileImage: "/images/me.png",
-  availabilityStatus: "Open for Full-Stack & Frontend Opportunities",
-  summary: "Computer Science student at University of the Punjab (7th Semester) bridging theoretical computer science (C++, OOP, Data Structures & Algorithms) with production full-stack web engineering. Experienced in building responsive, accessible frontends with React and robust RESTful backends with Node.js, Express, and MongoDB/SQL. Certified internationally via Credly (Pearson VUE / Certiport).",
+  availability: "Open to web development opportunities & collaborations",
+  heroIntro:
+    "I am a Computer Science student in Lahore focused on building practical, responsive web applications—from product storefronts and interactive dashboards to full-stack Node.js and React tools.",
+  aboutLead:
+    "I study Computer Science at the University of the Punjab (7th semester), where coursework in C++, object-oriented programming, data structures, and relational databases shapes how I think about software.",
+  aboutBody: [
+    "Outside the classroom, most of my time goes into web development: structuring clean React interfaces, connecting them to REST APIs, and shipping real deployments on Vercel and Streamlit to see how ideas hold up in actual browsers.",
+    "I prefer learning by building complete, usable products—iterating on layout clarity, fixing edge cases I find during testing, and keeping code organized enough that I can revisit and improve it months later."
+  ],
   education: [
     {
       degree: "Bachelor of Science in Computer Science",
       institution: "University of the Punjab, Lahore",
       period: "Current (7th Semester)",
-      highlights: "Core foundations in C++, Object-Oriented Programming, Data Structures, Relational Database Systems, and Software Engineering methodologies."
+      details:
+        "Core coursework in C++, object-oriented programming, data structures, relational database systems, and software engineering."
     },
     {
       degree: "Full Stack Web Development",
       institution: "Corvit (NAVTTC), Lahore",
-      period: "2024 (Credly Verified)",
-      highlights: "Intensive hands-on immersion in modern frontend & backend engineering, MERN stack architecture, RESTful API design, and cloud deployments."
+      period: "2024 · Credly Verified",
+      details:
+        "Hands-on program covering modern frontend and backend development, MERN stack workflows, RESTful APIs, and web deployment."
     },
     {
       degree: "Intermediate in Computer Science (Physics)",
       institution: "MAO College, Lahore",
       period: "Completed 2023",
-      highlights: "Academic pre-engineering and computing coursework establishing fundamental analytical and problem-solving skills."
+      details:
+        "Pre-engineering and computing foundation focused on analytical reasoning and core problem solving."
     }
   ],
-  internship: {
-    role: "Web Developer Intern",
-    company: "Devsinn Technologies",
-    location: "Lahore, Pakistan",
-    description: "Contributed to front-end and web engineering initiatives, collaborating with senior developers on clean component architecture, responsive design patterns, and cross-browser testing."
-  },
+  experience: [
+    {
+      role: "Web Developer Intern",
+      company: "Devsinn Technologies",
+      location: "Lahore, Pakistan",
+      status: "Internship",
+      details:
+        "Worked on frontend and web development tasks alongside senior developers, focusing on reusable components, responsive layouts, and cross-browser testing."
+    }
+  ],
   certifications: [
     {
       title: "Information Technology Specialist | JavaScript",
       issuer: "Certiport (A Pearson VUE Business)",
       year: "2026",
-      verification: "Credly Verified",
-      description: "Globally recognized certification validating advanced JavaScript concepts, asynchronous event-driven flows, and front-end architectural logic."
+      badge: "Credly Verified",
+      details:
+        "Covers core JavaScript concepts, asynchronous workflows, DOM interaction, and application logic."
     },
     {
       title: "Full Stack Web Development International Certificate",
       issuer: "Corvit / NAVTTC",
       year: "2024",
-      verification: "Credly Verified",
-      description: "Accredited verification of production-level web application design, database integration, and modern JavaScript stack proficiency."
+      badge: "Credly Verified",
+      details:
+        "Verifies practical web application development, database integration, and modern JavaScript stack fundamentals."
     }
   ]
 };
