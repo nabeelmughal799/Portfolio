@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { profileData } from "../../data/profileData";
 
 export default function Hero() {
@@ -11,74 +11,66 @@ export default function Hero() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
-  const motionProps = (delay = 0) =>
+  // Start slightly after the brief opening curtain so the transition reads as one motion
+  const reveal = (delay = 0, y = 16) =>
     prefersReducedMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
+          initial: { opacity: 0, y },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }
+          transition: { duration: 0.62, delay: 0.56 + delay, ease: [0.22, 1, 0.36, 1] }
         };
 
   return (
     <section
       id="top"
-      className="relative bg-[#101827] text-[#F8F7F3] pt-24 sm:pt-28 pb-16 sm:pb-20 lg:min-h-[92vh] lg:flex lg:flex-col lg:justify-center overflow-x-clip bg-drafting-dark"
+      className="relative bg-[#101827] text-[#F8F7F3] pt-24 sm:pt-28 lg:pt-24 lg:min-h-[88vh] flex flex-col justify-end overflow-x-clip"
     >
-      {/* Subtle architectural accent lines */}
+      {/* Subtle bottom horizon hairline transitioning cleanly into the Ivory section */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 w-[34rem] h-[34rem] -translate-y-1/3 translate-x-1/4 rounded-full border border-[#6258E8]/25"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-[#F8F7F3]/10"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#F8F7F3]/12"
       />
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-7 space-y-7">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 w-full flex-1 flex items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-end w-full">
+          {/* Left Typography Composition */}
+          <div className="lg:col-span-7 pb-2 lg:pb-24 xl:pb-28 space-y-6 sm:space-y-8">
             <motion.div
-              {...motionProps(0.05)}
-              className="inline-flex flex-wrap items-center gap-3 text-xs font-semibold tracking-[0.12em] uppercase"
+              {...reveal(0)}
+              className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em]"
             >
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#C4E86B]/12 text-[#C4E86B] border border-[#C4E86B]/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C4E86B]" aria-hidden="true" />
-                Web Developer
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[#9CA3AF]">
-                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                {profileData.location}
-              </span>
+              <span className="h-[2px] w-7 sm:w-8 bg-[#C4E86B] shrink-0" aria-hidden="true" />
+              <span className="text-[#C4E86B] whitespace-nowrap">{profileData.role}</span>
+              <span className="text-[#F8F7F3]/25" aria-hidden="true">/</span>
+              <span className="text-[#A8B0BE] whitespace-nowrap">{profileData.location}</span>
             </motion.div>
 
-            <motion.div {...motionProps(0.12)}>
-              <p className="text-sm font-medium text-[#B6BCC8] mb-3 tracking-wide">
-                BSCS Student · University of the Punjab
-              </p>
-              <h1 className="font-display font-bold tracking-[-0.035em] leading-[0.98] text-[clamp(3rem,6.8vw,5.4rem)] text-[#F8F7F3]">
-                {profileData.name}
-                <span className="text-[#C4E86B]">.</span>
-              </h1>
-            </motion.div>
+            <motion.h1
+              {...reveal(0.06, 22)}
+              className="font-display font-bold tracking-[-0.04em] leading-[0.93] text-[clamp(3.35rem,8.6vw,6.9rem)] text-[#F8F7F3]"
+            >
+              <span className="block">Nabeel</span>
+              <span className="block">
+                Nawaz<span className="text-[#C4E86B]">.</span>
+              </span>
+            </motion.h1>
 
             <motion.p
-              {...motionProps(0.2)}
-              className="max-w-xl text-base sm:text-lg text-[#C7CCD6] leading-[1.7]"
+              {...reveal(0.14)}
+              className="max-w-[30rem] text-base sm:text-[1.125rem] text-[#C7CCD6] leading-[1.68]"
             >
               {profileData.heroIntro}
             </motion.p>
 
-            {/* Primary Actions (No Download CV — no CV file present in repo) */}
             <motion.div
-              {...motionProps(0.28)}
-              className="flex flex-wrap items-center gap-3.5 pt-1"
+              {...reveal(0.2)}
+              className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-1"
             >
               <button
                 type="button"
                 onClick={() => scrollTo("#projects")}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#C4E86B] hover:bg-[#B1D952] text-[#101827] text-sm font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#C4E86B] hover:bg-[#B1D952] text-[#101827] text-sm font-bold transition-colors cursor-pointer"
               >
                 <span>View Projects</span>
                 <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
@@ -87,93 +79,35 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={() => scrollTo("#contact")}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#F8F7F3]/22 hover:border-[#C4E86B] text-[#F8F7F3] hover:text-[#C4E86B] text-sm font-semibold transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#F8F7F3]/22 hover:border-[#F8F7F3]/55 text-[#F8F7F3] text-sm font-semibold transition-colors cursor-pointer"
               >
                 <span>Contact Me</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight
+                  className="w-4 h-4 text-[#C4E86B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </button>
-            </motion.div>
-
-            {/* Quiet engineering index bar */}
-            <motion.div
-              {...motionProps(0.36)}
-              className="pt-8 mt-4 border-t border-[#F8F7F3]/12 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg"
-            >
-              <div>
-                <p className="font-display text-2xl font-bold text-[#F8F7F3]">07</p>
-                <p className="text-xs text-[#9CA3AF] mt-0.5">Featured projects</p>
-              </div>
-              <div>
-                <p className="font-display text-2xl font-bold text-[#F8F7F3]">7th</p>
-                <p className="text-xs text-[#9CA3AF] mt-0.5">BSCS semester</p>
-              </div>
-              <div>
-                <p className="font-display text-2xl font-bold text-[#C4E86B]">02</p>
-                <p className="text-xs text-[#9CA3AF] mt-0.5">Credly badges</p>
-              </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Engineering-Inspired Portrait Composition */}
+          {/* Right Integrated Portrait Plinth — anchored flush to the hero floor */}
           <motion.div
-            {...motionProps(0.22)}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[380px] sm:max-w-[420px]">
-              {/* Subtle registration frame corners */}
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-[2rem] border border-[#F8F7F3]/12 pointer-events-none"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -top-4 -left-4 w-5 h-5 border-t-2 border-l-2 border-[#6258E8]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-4 -right-4 w-5 h-5 border-b-2 border-r-2 border-[#C4E86B]"
-              />
-
-              {/* Warm Sand editorial backdrop framing the cutout portrait */}
-              <div className="relative rounded-[1.5rem] bg-[#E8E2D2] overflow-hidden pt-6 aspect-[4/4.5] flex flex-col justify-end">
-                {/* Architectural grid overlay inside card */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-drafting-light opacity-70 pointer-events-none"
-                />
-
-                {/* Top technical spec mark */}
-                <div className="absolute top-4 inset-x-5 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em] text-[#4B5262]">
-                  <span>Nabeel.dev</span>
-                  <span>31.52° N · 74.35° E</span>
-                </div>
-
-                {/* Subtle quarter-arc graphic */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 240 240"
-                  className="absolute -top-8 -right-8 w-44 h-44 pointer-events-none opacity-45"
-                  fill="none"
-                >
-                  <circle cx="190" cy="50" r="105" stroke="#6258E8" strokeWidth="1.2" strokeDasharray="4 5" />
-                  <circle cx="190" cy="50" r="72" stroke="#101827" strokeWidth="0.9" strokeOpacity="0.35" />
-                </svg>
-
-                {/* Real cutout portrait */}
+            <div className="relative w-full max-w-[360px] sm:max-w-[430px] lg:max-w-[500px]">
+              {/* Pure, calm Warm Sand backdrop rising seamlessly from the bottom edge */}
+              <div className="relative overflow-hidden rounded-t-[2rem] bg-[#E8E2D2] pt-8 sm:pt-12 aspect-[4/4.2] lg:aspect-[4/4.55] flex items-end justify-center">
                 <img
                   src={profileData.profileImage}
-                  alt={`${profileData.name} — Web Developer and Computer Science student`}
-                  width={500}
-                  height={500}
+                  alt={`${profileData.name} — ${profileData.role}`}
+                  width={510}
+                  height={489}
                   fetchPriority="high"
-                  className="relative z-10 w-full h-[88%] object-contain object-bottom select-none"
+                  className="relative z-10 w-full h-[94%] lg:h-[90%] object-contain object-bottom select-none"
                 />
-
-                {/* Minimal bottom nameplate */}
-                <div className="relative z-20 px-5 py-3 bg-[#101827]/95 text-[#F8F7F3] flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold">React · Node.js · Next.js</span>
-                  <span className="font-mono text-[11px] text-[#C4E86B]">Lahore</span>
-                </div>
               </div>
             </div>
           </motion.div>

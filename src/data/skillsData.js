@@ -79,8 +79,8 @@ export const skillsData = [
   {
     name: "SQL",
     category: "Backend & Data",
-    level: "Academic & Practical",
-    summary: "Relational schema modeling, normalization, and structured queries from university coursework.",
+    level: "Practical Foundation",
+    summary: "Relational schema modeling, normalization, and structured queries for dependable data handling.",
     projectIds: []
   },
   {
@@ -93,8 +93,8 @@ export const skillsData = [
   {
     name: "C++",
     category: "Languages & Tools",
-    level: "University Foundation",
-    summary: "Object-oriented programming, data structures, and algorithmic problem solving at PU.",
+    level: "Core Foundation",
+    summary: "Object-oriented programming, data structures, and algorithmic problem solving.",
     projectIds: []
   },
   {

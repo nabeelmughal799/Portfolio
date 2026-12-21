@@ -1,7 +1,7 @@
 export const profileData = {
   name: "Nabeel Nawaz",
   shortBrand: "nabeel.dev",
-  role: "Web Developer & BSCS Student",
+  role: "Web Developer",
   location: "Lahore, Pakistan",
   email: "nabeelmughal295997@gmail.com",
   phone: "0323-0840018",
@@ -12,20 +12,20 @@ export const profileData = {
   profileImage: "/images/me.png",
   availability: "Open to web development opportunities & collaborations",
   heroIntro:
-    "I am a Computer Science student in Lahore focused on building practical, responsive web applications—from product storefronts and interactive dashboards to full-stack Node.js and React tools.",
+    "I design and build responsive web applications focused on clarity, dependable engineering, and useful digital experiences.",
   aboutLead:
-    "I study Computer Science at the University of the Punjab (7th semester), where coursework in C++, object-oriented programming, data structures, and relational databases shapes how I think about software.",
+    "I am a web developer based in Lahore focused on turning practical ideas into clear, maintainable software—from responsive React interfaces to RESTful backend integrations.",
   aboutBody: [
-    "Outside the classroom, most of my time goes into web development: structuring clean React interfaces, connecting them to REST APIs, and shipping real deployments on Vercel and Streamlit to see how ideas hold up in actual browsers.",
-    "I prefer learning by building complete, usable products—iterating on layout clarity, fixing edge cases I find during testing, and keeping code organized enough that I can revisit and improve it months later."
+    "My work centers on front-end architecture, full-stack JavaScript workflows, and problem solving grounded in core computer science fundamentals like object-oriented design, data structures, and relational modeling.",
+    "I care about shipping complete, usable products: checking edge cases across real browsers and screen sizes, keeping component structures organized, and refining every detail until an interface feels calm and reliable."
   ],
   education: [
     {
       degree: "Bachelor of Science in Computer Science",
       institution: "University of the Punjab, Lahore",
-      period: "Current (7th Semester)",
+      period: "Lahore, Pakistan",
       details:
-        "Core coursework in C++, object-oriented programming, data structures, relational database systems, and software engineering."
+        "Focus areas in C++, object-oriented programming, data structures, relational database systems, and software engineering."
     },
     {
       degree: "Full Stack Web Development",
@@ -47,7 +47,7 @@ export const profileData = {
       role: "Web Developer Intern",
       company: "Devsinn Technologies",
       location: "Lahore, Pakistan",
-      status: "Internship",
+      status: "Experience",
       details:
         "Worked on frontend and web development tasks alongside senior developers, focusing on reusable components, responsive layouts, and cross-browser testing."
     }

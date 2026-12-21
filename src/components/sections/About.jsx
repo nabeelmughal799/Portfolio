@@ -14,8 +14,8 @@ export default function About() {
         <SectionIntro
           index="02"
           eyebrow="About & Background"
-          title="Learning computer science by shipping real interfaces."
-          description="Grounded in BSCS coursework at the University of the Punjab, practical web development training, and hands-on frontend work."
+          title="Building software with clarity and purpose."
+          description="Practical web development backed by computer science fundamentals, verified credentials, and hands-on engineering."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">

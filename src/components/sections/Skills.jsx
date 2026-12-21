@@ -40,7 +40,7 @@ export default function Skills() {
           index="03"
           eyebrow="Technical Stack"
           title="Verified tools mapped to real work."
-          description="No arbitrary percentage bars. Select any technology to inspect how it shows up across the projects and coursework in this portfolio."
+          description="No arbitrary percentage bars. Select any technology to inspect how it connects to the projects and core foundations in this portfolio."
         />
 
         {/* Category filter tabs */}
@@ -151,7 +151,7 @@ export default function Skills() {
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5C6270] mb-3">
                     {linkedProjects.length > 0
                       ? `Referenced in ${linkedProjects.length} ${linkedProjects.length === 1 ? "project" : "projects"}`
-                      : "Coursework & Foundation"}
+                      : "Core Engineering Foundation"}
                   </p>
 
                   {linkedProjects.length > 0 ? (
@@ -178,7 +178,7 @@ export default function Skills() {
                     </ul>
                   ) : (
                     <div className="p-4 rounded-xl bg-[#E8E2D2]/55 text-xs text-[#3D4452] leading-relaxed">
-                      Developed through Computer Science degree coursework at the University of the Punjab (database modeling, OOP, data structures, and problem-solving labs).
+                      Core computer science foundation supporting structured problem solving, data modeling, object-oriented design, and maintainable architecture.
                     </div>
                   )}
                 </div>
