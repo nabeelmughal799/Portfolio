@@ -10,9 +10,11 @@ export const profileData = {
   githubHandle: "github.com/nabeelmughal799",
   portfolioUrl: "https://portfolio-nabeelmughal799.vercel.app/",
   profileImage: "/images/me.png",
-  availability: "Open to web development opportunities & collaborations",
+  availability: "Open to web opportunities",
   heroIntro:
-    "I design and build responsive web applications focused on clarity, dependable engineering, and useful digital experiences.",
+    "Responsive React and Next.js interfaces, RESTful Node.js backends, and practical web applications built from design to deployment.",
+  heroSideLead: "From storefront UI to full-stack apps.",
+  heroSideBody: "Built for clarity, speed, and dependable real-world use.",
   aboutLead:
     "I am a web developer based in Lahore focused on turning practical ideas into clear, maintainable software—from responsive React interfaces to RESTful backend integrations.",
   aboutBody: [
